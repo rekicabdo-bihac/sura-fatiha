@@ -7,7 +7,28 @@ section{position:relative;background:#fffdf7;border:1px solid #d4c28e;border-rad
 .word{display:inline-block;direction:rtl;unicode-bidi:isolate;font-family:"Noto Naskh Arabic","Traditional Arabic","Arial",sans-serif;font-size:30px;font-weight:500;line-height:1.7;color:#111;border:1.5px solid #d7bd78;border-radius:10px;background:#fff;padding:7px 10px;min-width:45px;text-align:center}
 .word.active{background:#ffe082;outline:3px solid #b8892d55}.btns,.top{display:flex;justify-content:center;gap:8px;margin-top:9px;flex-wrap:wrap}
 button{border:0;border-radius:10px;padding:10px 13px;background:#173b2a;color:white;font-weight:bold}.top button{background:#b8892d}button.on{background:#b8892d}
-</style></head><body><main><h1>سُورَةُ الْفَاتِحَةِ</h1><p class="sub">El-Fatiha – učenje i ponavljanje</p>
+</style><style id="mekteb-online-only-style">a[download],button[id*="download" i],button[class*="download" i],button[onclick*="download" i],a[id*="download" i],[data-tab*="download" i],[data-page*="download" i],#downloads,#download,#downloadBtn,#dl,[data-mekteb-online-hidden]{display:none!important}</style>
+<script id="mekteb-online-only-script">
+(function(){
+"use strict";
+const selector='a[download],button,a,[role="button"],input[type="button"],input[type="submit"],[data-tab],[data-page]';
+function isDownload(e){
+ if(!e||!e.getAttribute)return false;
+ const label=(e.textContent||e.value||'').trim();
+ if(/(?:poveznic|početni ekran|početni zaslon|izvještaj)/i.test(label))return false;
+ if(e.hasAttribute('download'))return true;
+ const attrs=['id','class','onclick','data-tab','data-page'].map(k=>e.getAttribute(k)||'').join(' ');
+ if(/\b(?:download\w*|dl|preuzmi\w*|saveHTML|exportHTML|saveGame)\b/i.test(attrs))return true;
+ return /^(?:[\s↓⬇⇩📥💾\uFE0F]*)(?:downloads?|preuzmi(?:te|t)?|sačuvaj HTML|spremi HTML)(?:\s|$)/i.test(label);
+}
+function hide(e){if(!isDownload(e))return;e.setAttribute('data-mekteb-online-hidden','');if(e.tagName==='A')e.removeAttribute('href');if('disabled'in e)e.disabled=true;}
+function scan(){document.querySelectorAll(selector).forEach(hide);document.querySelectorAll('audio,video').forEach(e=>{const old=e.getAttribute('controlslist')||'';if(!old.includes('nodownload'))e.setAttribute('controlslist',(old+' nodownload').trim());});}
+document.addEventListener('click',function(ev){const el=ev.target&&ev.target.closest&&ev.target.closest(selector);if(isDownload(el)){ev.preventDefault();ev.stopImmediatePropagation();}},true);
+function init(){scan();new MutationObserver(function(records){for(const r of records)for(const n of r.addedNodes){if(n.nodeType!==1)continue;if(n.matches(selector))hide(n);n.querySelectorAll(selector).forEach(hide);const media=n.matches('audio,video')?[n]:Array.from(n.querySelectorAll('audio,video'));for(const e of media){const old=e.getAttribute('controlslist')||'';if(!old.includes('nodownload'))e.setAttribute('controlslist',(old+' nodownload').trim());}}}).observe(document.body,{childList:true,subtree:true});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+</head><body><main><h1>سُورَةُ الْفَاتِحَةِ</h1><p class="sub">El-Fatiha – učenje i ponavljanje</p>
 <div class="top"><button onclick="allVerses()">▶ Uči sve ajete redom</button><button onclick="stopAll()">■ Zaustavi</button><button onclick="downloadLesson()">⬇ DOWNLOADS</button></div>
 <section><div class="num">﴿ 1 ﴾</div><div class="ayah"><span class="word" id="v0w0">بِسْمِ</span><span class="word" id="v0w1">اللَّهِ</span><span class="word" id="v0w2">الرَّحْمَٰنِ</span><span class="word" id="v0w3">الرَّحِيمِ</span></div>
 <div class="btns"><button onclick="one(0)">▶ Uči ajet</button><button id="l0" onclick="loopV(0)">🔁 Ponavljaj</button></div></section><section><div class="num">﴿ 2 ﴾</div><div class="ayah"><span class="word" id="v1w0">الْحَمْدُ</span><span class="word" id="v1w1">لِلَّهِ</span><span class="word" id="v1w2">رَبِّ</span><span class="word" id="v1w3">الْعَالَمِينَ</span></div>
